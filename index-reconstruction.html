@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8ff">
+  <meta name="description" content="This website is currently being rebuilt. Please check back soon.">
+  <title>Under Reconstruction</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b4d;
+      --muted: #61738f;
+      --blue: #3478d4;
+      --line: rgba(83, 126, 185, .16);
+      --glass: rgba(255, 255, 255, .78);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(170, 207, 255, .42), transparent 38%),
+        radial-gradient(ellipse at 88% 86%, rgba(193, 222, 255, .55), transparent 42%),
+        linear-gradient(145deg, #f8fbff 0%, #eef5ff 52%, #f9fbff 100%);
+    }
+
+    .ambient {
+      position: fixed;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      background: rgba(161, 202, 255, .18);
+      filter: blur(2px);
+      pointer-events: none;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+    .ambient.one { top: -230px; right: -100px; }
+    .ambient.two {
+      bottom: -290px;
+      left: -110px;
+      width: 560px;
+      height: 560px;
+      animation-delay: -7s;
+      background: rgba(190, 220, 255, .25);
+    }
+
+    main {
+      position: relative;
+      width: min(100%, 650px);
+      padding: clamp(34px, 7vw, 66px) clamp(25px, 7vw, 64px);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 28px;
+      background: var(--glass);
+      box-shadow: 0 24px 80px rgba(54, 91, 143, .11), inset 0 1px 0 #fff;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      animation: appear .8s ease both;
+    }
+
+    .icon-wrap {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 27px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(73, 133, 211, .16);
+      border-radius: 23px;
+      color: var(--blue);
+      background: linear-gradient(145deg, #fff, #eaf3ff);
+      box-shadow: 0 9px 25px rgba(67, 125, 196, .12);
+    }
+    .icon-wrap svg { width: 37px; height: 37px; }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: #4d80bd;
+      font-size: .74rem;
+      font-weight: 750;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -.055em;
+      font-weight: 760;
+    }
+
+    .message {
+      max-width: 440px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: clamp(.98rem, 2.5vw, 1.08rem);
+      line-height: 1.75;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 32px;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #496587;
+      background: rgba(244, 249, 255, .8);
+      font-size: .84rem;
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4c91e6;
+      box-shadow: 0 0 0 4px rgba(76, 145, 230, .13);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    footer {
+      position: fixed;
+      right: 20px;
+      bottom: 19px;
+      left: 20px;
+      color: #8293aa;
+      text-align: center;
+      font-size: .76rem;
+      letter-spacing: .025em;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      50% { box-shadow: 0 0 0 7px rgba(76, 145, 230, .04); opacity: .7; }
+    }
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-35px, 24px, 0); }
+    }
+
+    @media (max-width: 480px) {
+      main { border-radius: 23px; }
+      footer { font-size: .7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient one" aria-hidden="true"></div>
+  <div class="ambient two" aria-hidden="true"></div>
+
+  <main aria-labelledby="page-title">
+    <div class="icon-wrap" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 34.5 9.5 38l.8-7.1A16.5 16.5 0 1 1 18 38.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m18 24 4 4 9-10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <p class="eyebrow">A fresh start is underway</p>
+    <h1 id="page-title">We're rebuilding<br>this website.</h1>
+    <p class="message">
+      We're working behind the scenes to bring you an improved experience.
+      The website will be back soon. Thank you for your patience and understanding.
+    </p>
+
+    <div class="status" role="status">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Currently under reconstruction</span>
+    </div>
+  </main>
+
+  <footer>
+    <span id="year"></span> · Thank you for stopping by.
+  </footer>
+
+  <script>
+    // Keep the footer year current without relying on an external library.
+    document.getElementById("year").textContent = "© " + new Date().getFullYear();
+  </script>
+</body>
+</html>
